@@ -1,0 +1,49 @@
+{
+    "name": "webficial/mageos-launcher",
+    "description": "Mage-OS Admin Launcher: hybrid navigation, native database and OpenSearch catalog search",
+    "type": "magento2-module",
+    "license": "MIT",
+    "version": "1.0.0",
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "magento/framework": "^103.0",
+        "magento/module-backend": "^102.0",
+        "magento/module-user": "^101.2",
+        "magento/module-config": "^101.2",
+        "magento/module-ui": "^101.2",
+        "magento/module-store": "^101.1",
+        "magento/module-sales": "^103.0",
+        "magento/module-catalog": "^104.0",
+        "magento/module-customer": "^103.0",
+        "magento/module-cms": "^104.0",
+        "magento/module-eav": "^102.1",
+        "psr/log": "^1.0 || ^2.0 || ^3.0",
+        "magento/module-cron": "^100.4",
+        "magento/module-advanced-search": "^100.4",
+        "magento/module-indexer": "^100.4",
+        "magento/module-open-search": "^100.4"
+    },
+    "conflict": {
+        "webficial/launcher": "*",
+        "jsutariya/launcher": "*",
+        "jsutariya/launcher-advanced": "*",
+        "webficial/launcher-advanced": "*",
+        "webficial/launcher-dev": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Webficial\\MageosLauncher\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Webficial Technologies"
+        }
+    ],
+    "suggest": {
+        "mage-os/module-rma": "Enables native Mage-OS return-number, RMA ID and related-order search."
+    }
+}

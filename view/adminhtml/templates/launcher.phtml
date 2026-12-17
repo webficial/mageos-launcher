@@ -1,0 +1,26 @@
+<?php if ($block->isEnabled()): ?>
+<div class="mageos-launcher-root" data-mage-init="<?= $escaper->escapeHtmlAttr($block->getInitJson()) ?>">
+    <div class="mageos-launcher-dialog" hidden>
+        <label class="mageos-launcher-label" for="mageos-launcher-query"><?= $escaper->escapeHtml(__('Search Admin')) ?></label>
+        <div class="mageos-launcher-searchbar">
+            <span class="mageos-launcher-search-icon" aria-hidden="true"></span>
+            <input type="search" id="mageos-launcher-query" class="mageos-launcher-query"
+                   autocomplete="off" role="combobox" aria-autocomplete="list"
+                   aria-expanded="false" aria-controls="mageos-launcher-results"
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('Search anything in Admin…')) ?>"/>
+            <button type="button" class="mageos-launcher-clear" hidden
+                    aria-label="<?= $escaper->escapeHtmlAttr(__('Clear search')) ?>">
+                <span aria-hidden="true">×</span>
+            </button>
+        </div>
+        <div class="mageos-launcher-modes" hidden></div>
+        <div class="mageos-launcher-status" role="status" aria-live="polite"></div>
+        <div id="mageos-launcher-results" class="mageos-launcher-results" role="listbox"></div>
+        <div class="mageos-launcher-help">
+            <?= $escaper->escapeHtml(
+                __('↑ ↓ Navigate · Enter Open · Ctrl+Enter New Tab · Alt+F Favorite · Esc Close')
+            ) ?>
+        </div>
+    </div>
+</div>
+<?php endif; ?>

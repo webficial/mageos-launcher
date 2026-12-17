@@ -1,0 +1,572 @@
+@mageos-launcher-panel: #fafafa;
+@mageos-launcher-star: #9d6900;
+@mageos-launcher-clear-border: #bbb;
+@mageos-launcher-clear-hover-background: #f3f3f3;
+@mageos-launcher-clear-hover-text: #222;
+@mageos-launcher-clear-text: #303030;
+@mageos-launcher-config-highlight: #eb5202;
+@mageos-launcher-filter-border: #ccc;
+@mageos-launcher-focus-border: #777;
+@mageos-launcher-footer-border: #e4e4e4;
+@mageos-launcher-heading-text: #242424;
+@mageos-launcher-modal-radius: 14px;
+@mageos-launcher-modal-shadow: rgba(0, 0, 0, .2);
+@mageos-launcher-muted-text: #666;
+@mageos-launcher-result-selected-background: #f0f0f0;
+@mageos-launcher-result-text: #262626;
+@mageos-launcher-searchbar-border: #c8c8c8;
+@mageos-launcher-searchbar-focus-shadow: #e6e6e6;
+@mageos-launcher-shortcut-background: #f1f1f1;
+@mageos-launcher-shortcut-border: #ddd;
+@mageos-launcher-surface: #fff;
+@mageos-launcher-trigger-border: #c2c2c2;
+@mageos-launcher-trigger-focus: #514943;
+@mageos-launcher-trigger-hover-background: #f5f5f5;
+@mageos-launcher-trigger-hover-border: #888;
+@mageos-launcher-trigger-hover-text: #332c27;
+@mageos-launcher-trigger-text: #41362f;
+
+.page-header-actions > .mageos-launcher-header-trigger {
+    align-items: center;
+    background: @mageos-launcher-surface;
+    border: 1px solid @mageos-launcher-trigger-border;
+    border-radius: 5px;
+    box-shadow: none;
+    box-sizing: border-box;
+    clear: none;
+    color: @mageos-launcher-trigger-text;
+    display: flex;
+    flex-shrink: 0;
+    float: right;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 7px;
+    height: @page-header-action__height;
+    line-height: 20px;
+    margin: 0 8px 0 0;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0 10px;
+    white-space: nowrap;
+    &:hover,
+    &:focus {
+        background: @mageos-launcher-trigger-hover-background;
+        border-color: @mageos-launcher-trigger-hover-border;
+        color: @mageos-launcher-trigger-hover-text;
+    }
+    &:focus-visible {
+        outline: 2px solid @mageos-launcher-trigger-focus;
+        outline-offset: 2px;
+    }
+    &:disabled {
+        cursor: default;
+        opacity: .5;
+    }
+    svg {
+        flex: 0 0 18px;
+    }
+    .mageos-launcher-trigger-shortcut {
+        background: @mageos-launcher-shortcut-background;
+        border: 1px solid @mageos-launcher-shortcut-border;
+        border-radius: 3px;
+        color: @mageos-launcher-muted-text;
+        font: inherit;
+        font-size: 11px;
+        padding: 0 4px;
+    }
+}
+@media (max-width: 1600px) {
+    .page-header-actions > .mageos-launcher-header-trigger .mageos-launcher-trigger-shortcut {
+        display: none;
+    }
+}
+@media (max-width: 1300px) {
+    .page-header-actions > .mageos-launcher-header-trigger .mageos-launcher-trigger-label {
+        display: none;
+    }
+}
+// Match the native popup and its inner-scroll modifier so framework rules
+// cannot leave squared corners or let the scrolling surface paint over them.
+.mageos-launcher-modal {
+    .modal-inner-wrap,
+    &.modal-popup .modal-inner-wrap,
+    &.modal-popup._inner-scroll .modal-inner-wrap {
+        background-clip: padding-box;
+        border-radius: @mageos-launcher-modal-radius;
+        box-shadow: 0 12px 42px @mageos-launcher-modal-shadow;
+        max-height: 75vh;
+        max-width: 640px;
+        overflow: hidden;
+        width: 92%;
+    }
+    .modal-header {
+        padding: 24px 24px 14px;
+    }
+    .modal-title {
+        border: 0;
+        color: @mageos-launcher-heading-text;
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+        padding: 0;
+    }
+    .action-close {
+        padding: 20px;
+    }
+    .modal-content,
+    &.modal-popup .modal-content,
+    &.modal-popup._inner-scroll .modal-content {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0 24px 18px;
+    }
+    .modal-footer {
+        display: none;
+    }
+    .mageos-launcher-label {
+        clip: rect(0, 0, 0, 0);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        width: 1px;
+    }
+    .mageos-launcher-searchbar {
+        align-items: center;
+        background: @mageos-launcher-surface;
+        border: 1px solid @mageos-launcher-searchbar-border;
+        border-radius: 8px;
+        display: flex;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 12px;
+    }
+    .mageos-launcher-searchbar:focus-within {
+        border-color: @mageos-launcher-focus-border;
+        box-shadow: 0 0 0 2px @mageos-launcher-searchbar-focus-shadow;
+    }
+    .mageos-launcher-search-icon {
+        border: 1.8px solid @mageos-launcher-muted-text;
+        border-radius: 50%;
+        flex: 0 0 15px;
+        height: 15px;
+        margin-right: 3px;
+        position: relative;
+        width: 15px;
+    }
+    .mageos-launcher-search-icon:after {
+        background: @mageos-launcher-muted-text;
+        border-radius: 2px;
+        bottom: -3px;
+        content: '';
+        height: 2px;
+        position: absolute;
+        right: -5px;
+        transform: rotate(45deg);
+        width: 7px;
+    }
+    .mageos-launcher-query {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        flex: 1;
+        font-size: 17px;
+        height: 46px;
+        min-width: 0;
+        outline: none;
+        padding: 8px 0;
+        width: 100%;
+    }
+    .mageos-launcher-query:focus {
+        border: 0;
+        box-shadow: none;
+        outline: none;
+    }
+    .mageos-launcher-query::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+    }
+    .mageos-launcher-clear {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        color: @mageos-launcher-muted-text;
+        font-size: 24px;
+        line-height: 30px;
+        padding: 0 5px;
+    }
+    .mageos-launcher-clear[hidden],
+    .mageos-launcher-modes[hidden] {
+        display: none;
+    }
+    .mageos-launcher-modes {
+        align-items: stretch;
+        display: flex;
+        gap: 10px;
+        margin: 12px 0 0;
+    }
+    .mageos-launcher-filter {
+        background-color: @mageos-launcher-surface;
+        border: 1px solid @mageos-launcher-filter-border;
+        border-radius: 7px;
+        flex: 1;
+        font-size: 14px;
+        height: 38px;
+        min-width: 0;
+        padding: 6px 30px 6px 12px;
+    }
+    .mageos-launcher-search-action {
+        background: @mageos-launcher-surface;
+        border: 1px solid @mageos-launcher-clear-border;
+        border-radius: 7px;
+        color: @mageos-launcher-clear-text;
+        font-weight: 500;
+        padding: 8px 14px;
+        white-space: nowrap;
+    }
+    .mageos-launcher-search-action:hover,
+    .mageos-launcher-clear:hover {
+        background: @mageos-launcher-clear-hover-background;
+        color: @mageos-launcher-clear-hover-text;
+    }
+    .mageos-launcher-status {
+        color: @mageos-launcher-muted-text;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        padding: 15px 2px 10px;
+    }
+    .mageos-launcher-dialog {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(75vh - 90px);
+        min-height: 0;
+    }
+    .mageos-launcher-dialog > :not(.mageos-launcher-results) {
+        flex-shrink: 0;
+    }
+    .mageos-launcher-results {
+        flex: 1 1 auto;
+        max-height: 48vh;
+        min-height: 0;
+        overflow-y: auto;
+    }
+    //  The home view is a dashboard, not the normal search-results list.
+    //  Each panel has a fixed heading/footer and its own scrollable body.
+    &.mageos-launcher-home-modal {
+        .modal-content {
+            overflow: hidden;
+        }
+        .mageos-launcher-dialog {
+            max-height: calc(75vh - 90px);
+        }
+    }
+    .mageos-launcher-status[hidden] {
+        display: none;
+    }
+    .mageos-launcher-home {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        height: 330px;
+        margin-top: 14px;
+        max-height: calc(75vh - 170px);
+        min-height: 0;
+        overflow: hidden;
+    }
+    .mageos-launcher-home:empty {
+        height: auto;
+        margin-top: 0;
+    }
+    .mageos-launcher-home > .mageos-launcher-saved-panel:only-child {
+        grid-column: 1 / -1;
+    }
+    .mageos-launcher-saved-panel {
+        background: @mageos-launcher-panel;
+        border: 1px solid @mageos-launcher-footer-border;
+        border-radius: 9px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+        padding: 5px;
+    }
+    .mageos-launcher-saved-panel[data-section='favorites'] {
+        background: @mageos-launcher-surface;
+    }
+    .mageos-launcher-home .mageos-launcher-saved-heading {
+        border-bottom: 1px solid @mageos-launcher-footer-border;
+        flex: 0 0 auto;
+        gap: 4px;
+        min-height: 34px;
+        padding: 0 4px 5px;
+        text-transform: none;
+    }
+    .mageos-launcher-saved-title {
+        align-items: center;
+        color: @mageos-launcher-heading-text;
+        display: flex;
+        flex: 1 1 auto;
+        font-size: 12px;
+        gap: 4px;
+        min-width: 0;
+        white-space: nowrap;
+    }
+    .mageos-launcher-saved-title > span:nth-child(2) {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .mageos-launcher-section-icon {
+        color: @mageos-launcher-muted-text;
+        font-size: 15px;
+    }
+    [data-section='favorites'] .mageos-launcher-section-icon {
+        color: @mageos-launcher-star;
+    }
+    .mageos-launcher-section-count {
+        background: @mageos-launcher-shortcut-background;
+        border-radius: 9px;
+        color: @mageos-launcher-muted-text;
+        font-size: 10px;
+        padding: 1px 5px;
+    }
+    .mageos-launcher-saved-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 4px 0;
+    }
+    .mageos-launcher-saved-footer {
+        border-top: 1px solid @mageos-launcher-footer-border;
+        flex: 0 0 auto;
+        padding-top: 3px;
+        text-align: center;
+    }
+    .mageos-launcher-saved-footer:empty {
+        display: none;
+    }
+    .mageos-launcher-home .mageos-launcher-result-row {
+        border-radius: 6px;
+        gap: 1px;
+        min-width: 0;
+    }
+    .mageos-launcher-home .mageos-launcher-result-row:hover {
+        background: @mageos-launcher-result-selected-background;
+    }
+    .mageos-launcher-home .mageos-launcher-result {
+        background: transparent;
+        border-radius: 6px;
+        gap: 5px;
+        height: 46px;
+        min-height: 46px;
+        padding: 5px 3px;
+    }
+    .mageos-launcher-home .mageos-launcher-result[aria-selected='true'] {
+        background: @mageos-launcher-result-selected-background;
+        box-shadow: inset 3px 0 0 @mageos-launcher-config-highlight;
+    }
+    .mageos-launcher-home .mageos-launcher-result-icon {
+        flex-basis: 17px;
+    }
+    .mageos-launcher-home .mageos-launcher-result-icon svg {
+        height: 17px;
+        width: 17px;
+    }
+    .mageos-launcher-home .mageos-launcher-title,
+    .mageos-launcher-home .mageos-launcher-subtitle {
+        font-size: 12px;
+        line-height: 1.35;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .mageos-launcher-home .mageos-launcher-subtitle {
+        font-size: 11px;
+        margin-top: 2px;
+    }
+    //  Keep the full path in the anchor title/accessible name; compact rows are two lines.
+    .mageos-launcher-home .mageos-launcher-subtitle + .mageos-launcher-subtitle,
+    .mageos-launcher-home .mageos-launcher-result-type,
+    .mageos-launcher-home .mageos-launcher-result-arrow {
+        display: none;
+    }
+    .mageos-launcher-home .mageos-launcher-preference-action {
+        border-radius: 4px;
+        font-size: 12px;
+        min-height: 26px;
+        padding: 4px 6px;
+    }
+    .mageos-launcher-home .mageos-launcher-result-row .mageos-launcher-preference-action {
+        font-size: 15px;
+        min-width: 20px;
+        padding: 3px;
+    }
+    .mageos-launcher-home .mageos-launcher-saved-heading .mageos-launcher-preference-action,
+    .mageos-launcher-home .mageos-launcher-saved-footer .mageos-launcher-preference-action {
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+    @media (max-width: 540px) {
+        .mageos-launcher-home {
+            gap: 8px;
+            grid-auto-rows: minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr);
+            height: 520px;
+        }
+        .mageos-launcher-home .mageos-launcher-saved-panel:only-child {
+            grid-row: 1 / -1;
+        }
+    }
+    .mageos-launcher-result-row {
+        align-items: center;
+        display: flex;
+        gap: 3px;
+    }
+    .mageos-launcher-result-row .mageos-launcher-result {
+        flex: 1;
+        min-width: 0;
+    }
+    .mageos-launcher-saved-heading {
+        align-items: center;
+        color: @mageos-launcher-muted-text;
+        display: flex;
+        font-size: 11px;
+        font-weight: 600;
+        justify-content: space-between;
+        padding: 10px 12px 4px;
+        text-transform: uppercase;
+    }
+    .mageos-launcher-preference-action {
+        background: transparent;
+        border: 0;
+        color: @mageos-launcher-muted-text;
+        flex: 0 0 auto;
+        padding: 7px 8px;
+    }
+    .mageos-launcher-preference-action[aria-pressed='true'] {
+        color: @mageos-launcher-star;
+    }
+    .mageos-launcher-preference-action:hover,
+    .mageos-launcher-preference-action:focus-visible {
+        background: @mageos-launcher-result-selected-background;
+        color: @mageos-launcher-result-text;
+    }
+    .mageos-launcher-empty {
+        color: @mageos-launcher-muted-text;
+        padding: 12px;
+    }
+    .mageos-launcher-result {
+        align-items: center;
+        background: @mageos-launcher-surface;
+        border: 0;
+        border-radius: 8px;
+        box-sizing: border-box;
+        color: @mageos-launcher-result-text;
+        display: flex;
+        gap: 13px;
+        min-height: 60px;
+        padding: 13px 12px;
+        text-align: left;
+        text-decoration: none;
+        width: 100%;
+    }
+    .mageos-launcher-result:hover,
+    .mageos-launcher-result[aria-selected='true'] {
+        background: @mageos-launcher-result-selected-background;
+        color: @mageos-launcher-result-text;
+        text-decoration: none;
+    }
+    .mageos-launcher-result:focus-visible {
+        outline: 2px solid @mageos-launcher-focus-border;
+        outline-offset: -2px;
+    }
+    .mageos-launcher-result-icon,
+    .mageos-launcher-result-arrow {
+        align-items: center;
+        color: @mageos-launcher-muted-text;
+        display: flex;
+        flex: 0 0 24px;
+    }
+    .mageos-launcher-result-icon svg {
+        height: 24px;
+        width: 24px;
+    }
+    .mageos-launcher-result-arrow {
+        flex-basis: 16px;
+    }
+    .mageos-launcher-result-arrow svg {
+        height: 16px;
+        width: 16px;
+    }
+    .mageos-launcher-group-heading {
+        color: @mageos-launcher-muted-text;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        padding: 10px 12px 4px;
+        text-transform: uppercase;
+    }
+    .mageos-launcher-result-type {
+        color: @mageos-launcher-muted-text;
+        flex: 0 0 auto;
+        font-size: 11px;
+        max-width: 96px;
+        text-align: right;
+    }
+    .mageos-launcher-result-content {
+        flex: 1;
+        min-width: 0;
+    }
+    .mageos-launcher-title,
+    .mageos-launcher-subtitle {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+    .mageos-launcher-title {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.45;
+    }
+    .mageos-launcher-subtitle {
+        color: @mageos-launcher-muted-text;
+        font-size: 12px;
+        line-height: 1.45;
+        margin-top: 3px;
+    }
+    .mageos-launcher-subtitle:empty {
+        display: none;
+    }
+    .mageos-launcher-help {
+        border-top: 1px solid @mageos-launcher-footer-border;
+        color: @mageos-launcher-muted-text;
+        font-size: 12px;
+        margin-top: 12px;
+        padding: 13px 2px 0;
+    }
+    @media (max-width: 480px) {
+        .modal-header {
+            padding: 18px 16px 12px;
+        }
+        .modal-content,
+        &.modal-popup .modal-content,
+        &.modal-popup._inner-scroll .modal-content {
+            padding: 0 16px 16px;
+        }
+        .mageos-launcher-modes {
+            flex-wrap: wrap;
+        }
+        .mageos-launcher-filter {
+            flex-basis: 100%;
+        }
+        .mageos-launcher-result-type {
+            display: none;
+        }
+    }
+}
+.mageos-launcher-highlight {
+    outline: 2px solid @mageos-launcher-config-highlight !important;
+    outline-offset: 3px;
+}
